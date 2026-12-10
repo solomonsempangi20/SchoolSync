@@ -6,15 +6,7 @@ export interface User {
   role: Role;
 }
 
-export interface TimetableSession {
-  id: string;
-  subject: string;
-  teacherId: string;
-  roomId: string;
-  classId: string;
-  day: number;
-  period: number;
-}
+export * from './timetable';
 
 export interface ChatMessage {
   id: string;
