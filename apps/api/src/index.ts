@@ -3,6 +3,7 @@ import cors from "cors";
 import express from "express";
 import http from "node:http";
 import { Server } from "socket.io";
+import { timetableRouter } from "./routes/timetable.js";
 
 const app = express();
 const server = http.createServer(app);
@@ -16,6 +17,8 @@ app.use(express.json());
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok", service: "schoolsync-api" });
 });
+
+app.use("/api/timetable", timetableRouter);
 
 io.on("connection", (socket) => {
   socket.on("chat:join", (conversationId: string) => {
